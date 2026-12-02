@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="te" data-theme="dawn">
 <head>
@@ -7,7 +8,6 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Astrology VSA — Daily Panchangam, Mantra & Tiruppavai Special Puja (Sponsored by Swamiverse)</title>
-  <link rel="manifest" href="manifest.json" />
   <style>
     :root {
       --bg-primary: #FDF8F0;
@@ -58,15 +58,22 @@
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-    html, body {
+    html {
       margin: 0;
       padding: 0;
-      height: auto;
-      min-height: 100%;
-      overflow-x: clip;
+      width: 100%;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      overscroll-behavior-y: contain;
+      background: var(--bg-primary);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
       background: var(--bg-primary);
       color: var(--text-primary);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Telugu", sans-serif;
@@ -79,15 +86,14 @@
     }
 
     .app-shell {
+      display: block;
+      width: 100%;
       max-width: 540px;
       margin: 0 auto;
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      padding-bottom: calc(82px + var(--safe-bottom));
+      overflow-x: hidden;
+      padding-bottom: calc(96px + var(--safe-bottom));
     }
 
-    /* Sticky 2-Row Mobile Header */
     .top-header {
       position: sticky;
       top: 0;
@@ -105,10 +111,7 @@
       gap: 8px;
     }
 
-    .brand-block {
-      min-width: 0;
-      flex: 1;
-    }
+    .brand-block { min-width: 0; flex: 1; }
 
     .brand-title {
       font-size: 15px;
@@ -208,11 +211,8 @@
       max-width: 124px;
     }
 
-    .date-input::-webkit-calendar-picker-indicator {
-      filter: invert(1);
-    }
+    .date-input::-webkit-calendar-picker-indicator { filter: invert(1); }
 
-    /* Main View Container */
     .main-content {
       padding: 12px;
       display: flex;
@@ -276,24 +276,9 @@
       padding: 9px 10px;
     }
 
-    .kv-label {
-      font-size: 11px;
-      color: var(--text-muted);
-      font-weight: 700;
-    }
-
-    .kv-val {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--text-primary);
-      margin-top: 2px;
-    }
-
-    .kv-sub {
-      font-size: 11px;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
+    .kv-label { font-size: 11px; color: var(--text-muted); font-weight: 700; }
+    .kv-val { font-size: 13.5px; font-weight: 800; color: var(--text-primary); margin-top: 2px; }
+    .kv-sub { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
 
     .btn {
       min-height: 44px;
@@ -331,11 +316,10 @@
       border: 1px solid var(--border-subtle);
       background: var(--bg-elevated);
       color: var(--text-primary);
-      font-size: 16px; /* Prevents iOS Safari auto-zoom */
+      font-size: 16px;
       font-family: inherit;
     }
 
-    /* Horizontal Swipe Strip */
     .chip-strip {
       display: flex;
       gap: 6px;
@@ -365,7 +349,6 @@
       border-color: var(--brand-primary);
     }
 
-    /* Talapatram Manuscript Box */
     .talapatram-box {
       background: linear-gradient(180deg, #E8CFA1 0%, #D9B679 100%);
       color: #2A1608;
@@ -373,7 +356,6 @@
       border-radius: var(--radius-md);
       padding: 14px;
       box-shadow: inset 0 0 18px rgba(92, 53, 14, 0.25);
-      position: relative;
     }
 
     .talapatram-verse {
@@ -382,6 +364,7 @@
       line-height: 1.75;
       white-space: pre-line;
       margin: 0;
+      font-family: inherit;
     }
 
     .sankalpam-box {
@@ -393,7 +376,21 @@
       line-height: 1.7;
     }
 
-    /* Bottom Thumb Navigation */
+    .toast-banner {
+      background: var(--bg-accent-soft);
+      border: 1px solid var(--border-gold);
+      color: var(--text-primary);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .toast-banner.show { display: flex; }
+
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -438,7 +435,6 @@
 
     .nav-icon { font-size: 18px; line-height: 1; }
 
-    /* Bottom Sheet Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -470,7 +466,6 @@
       margin: 0 auto 12px;
     }
 
-    /* Japa Mala Ring */
     .mala-ring {
       width: 136px;
       height: 136px;
@@ -510,9 +505,7 @@
       border-color: var(--status-good);
     }
 
-    .mandala-cell.current {
-      outline: 2px solid var(--brand-primary);
-    }
+    .mandala-cell.current { outline: 2px solid var(--brand-primary); }
 
     .footer-sign {
       text-align: center;
@@ -524,7 +517,6 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Sticky Mobile Header -->
     <header class="top-header">
       <div class="header-row-1">
         <div class="brand-block">
@@ -548,41 +540,41 @@
       </div>
     </header>
 
-    <!-- Main Dynamic View -->
-    <main id="app-main" class="main-content" aria-live="polite"></main>
+    <main id="app-main" class="main-content" aria-live="polite">
+      <div id="status-toast" class="toast-banner" role="status"></div>
+      <div id="view-container"></div>
+    </main>
 
     <footer class="footer-sign">
       Astrology VSA • NASA DE440 & ISRO Chitrapaksha Ephemeris • Sponsored by Swamiverse
     </footer>
   </div>
 
-  <!-- Bottom Navigation -->
   <nav class="bottom-nav" aria-label="Primary Navigation">
     <div class="bottom-nav-inner">
       <button class="nav-btn active" data-tab="today" onclick="switchTab('today')">
         <span class="nav-icon">🪷</span>
-        <span id="nav-lbl-today">Today</span>
+        <span>Today</span>
       </button>
       <button class="nav-btn" data-tab="tiruppavai" onclick="switchTab('tiruppavai')">
         <span class="nav-icon">📜</span>
-        <span id="nav-lbl-tiruppavai">Tiruppavai</span>
+        <span>Tiruppavai</span>
       </button>
       <button class="nav-btn" data-tab="puja" onclick="switchTab('puja')">
         <span class="nav-icon">🪔</span>
-        <span id="nav-lbl-puja">Puja</span>
+        <span>Puja</span>
       </button>
       <button class="nav-btn" data-tab="mantra" onclick="switchTab('mantra')">
         <span class="nav-icon">📿</span>
-        <span id="nav-lbl-mantra">Mantra</span>
+        <span>Mantra</span>
       </button>
       <button class="nav-btn" data-tab="panchang" onclick="switchTab('panchang')">
         <span class="nav-icon">🔭</span>
-        <span id="nav-lbl-panchang">Panchang</span>
+        <span>Panchang</span>
       </button>
     </div>
   </nav>
 
-  <!-- Location & Settings Bottom Sheet -->
   <div id="location-modal" class="modal-backdrop" onclick="if(event.target===this) closeLocationModal()">
     <div class="bottom-sheet">
       <div class="sheet-handle"></div>
@@ -638,7 +630,6 @@
     </div>
   </div>
 
-  <!-- Brahma Muhurtham Alarm Ringing Modal -->
   <div id="alarm-ring-modal" class="modal-backdrop">
     <div class="bottom-sheet" style="text-align:center;">
       <div class="sheet-handle"></div>
@@ -653,9 +644,6 @@
   </div>
 
   <script>
-    /* =========================================================================
-       1. CONSTANTS, ASTRONOMICAL TABLES & SACRED DATASETS
-       ========================================================================= */
     const PRESET_CITIES = [
       { id: "hyderabad", name: "Hyderabad", te: "హైదరాబాద్", lat: 17.3850, lon: 78.4867, tz: "Asia/Kolkata", desha: "కృష్ణా-గోదావరి మధ్యదేశే (తెలంగాణ)", deshaEn: "Krishna-Godavari Madhya Deshe (Telangana)" },
       { id: "tirupati", name: "Tirupati", te: "తిరుపతి", lat: 13.6288, lon: 79.4192, tz: "Asia/Kolkata", desha: "స్వర్ణముఖీ తీరే, శేషాచల క్షేత్రే", deshaEn: "Swarnamukhi Teere, Seshachala Kshetra" },
@@ -762,7 +750,6 @@
       { idx: 8, te: "పరమ మిత్ర తార (Parama Mitra)", status: "good", descTe: "అత్యంత శుభప్రదం, దైవానుగ్రహం మరియు సర్వకార్య సిద్ధి.", descEn: "Supremely auspicious day blessed with divine grace." }
     ];
 
-    // Complete 31 Tiruppavai Pasurams (00 Thaniyan + 01 to 30)
     const ALL_PASURAMS = [
       { day: 0, titleTe: "తనియన్ (ప్రార్థన)", titleEn: "Thaniyan (Invocation)", te: "నీళా తుంగ స్తనగిరితటీ సుప్తముద్బోధ్య కృష్ణం\nపారార్థ్యం స్వం శ్రుతిశతశిరస్సిద్ధమధ్యాపయంతీ |\nస్వోచ్ఛిష్టాయాం స్రజి నిగళితం యా బలాత్కృత్య భుంక్తే\nగోదా తస్యై నమ ఇదమిదం భూయ ఏవాస్తు భూయః ||", en: "Neelaa thunga sthanagiri-tatee suptham-udbodhya Krishnam...", meaningTe: "శ్రీరంగనాథుని మేల్కొలిపి, తాను ధరించిన పూలమాలను స్వామికి అర్పించిన గోదాదేవికి అనేక నమస్కారములు.", meaningEn: "Salutations again and again to Goddess Godadevi (Andal), who awakened Lord Krishna and offered Him garlands first worn by her.", naivedyam: "తులసి తీర్థం & పండ్లు (Tulsi Teertham & Fruits)" },
       { day: 1, titleTe: "పాశురం 1 — మార్గళి తింగళ్", titleEn: "Pasuram 1 — Margazhi Thingal", te: "మార్గళి తింగళ్ మదినిరైంద నన్నాళాల్\nనీరాడ ప్పోదువీర్ పోదుమినో నేరిళైయీర్ |\nశీర్మల్గుమ్ ఆయ్ప్పాడి శెల్వచ్చిరుమీర్గాళ్\nకూర్వేల్ కొడుందొళిలన్ నందగోపన్ కుమరన్\nఏరార్ంద కణ్ణి యశోదై ఇళంశింగం\nకార్మేని చ్చెంగణ్ కదిర్మదియం పోల్ ముగత్తాన్\nనారాయణనే నమక్కే పఱై తరువాన్\nపారోర్ పుగళ ప్పడిందేలోరెమ్బావాయ్ ||", en: "Margazhi thingal madinirainda nannaalaal...", meaningTe: "ధనుర్మాస పౌర్ణమి నాడు నందగోప కుమారుడైన శ్రీకృష్ణుని అనుగ్రహం (పరై) పొందుటకు వ్రతస్నానానికి రండి అని గోదాదేవి గోపికలను పిలుచుచున్నది.", meaningEn: "On this auspicious full-moon day of Margazhi, Andal invites the maidens of Gokulam to bathe at dawn and seek eternal grace from Lord Narayana.", naivedyam: "చక్కెర పొంగలి (Sweet Pongal)" },
@@ -780,14 +767,14 @@
       { day: 13, titleTe: "పాశురం 13 — పుళ్ళిన్ వాయ్ కీండానై", titleEn: "Pasuram 13 — Pullin Vaay Keendaanai", te: "పుళ్ళిన్ వాయ్ కీండానై ప్పొల్లా అరక్కనై\nక్కిళ్ళి క్కళైందానై క్కీర్తిమై పాడిప్పోయ్\nపిళ్ళైగళెల్లారుం పావైక్కళం పుక్కార్\nవెళ్ళి ఎళుందు వియాళముఱంగిట్రు\nపుళ్ళుం శిలంబిన కాణ్ పోదరిక్కణ్ణినాయ్\nకుళ్ళక్కుళిర క్కుడైందు నీరాడాదే\nపళ్ళిక్కిడత్తియో పావాయ్ నీ నన్నాళాల్\nకళ్ళం తవిర్ందు కలందేలోరెమ్బావాయ్ ||", en: "Pullin vaay keendaanai pollaa arakkanai...", meaningTe: "శుక్రుడు ఉదయించి గురుడు అస్తమించాడు; బకాసురుని చీల్చిన శ్రీకృష్ణుని కీర్తిస్తూ అందరూ వ్రతస్థలానికి చేరారు, నీవు కూడా కపటం వీడి రావమ్మా.", meaningEn: "Venus has risen and Jupiter has set; all maidens have reached the bathing ghat singing of Him who tore Bakasura's beak — join us without delay.", naivedyam: "బెల్లం అటుకులు (Sweet Poha)" },
       { day: 14, titleTe: "పాశురం 14 — ఉంగళ్ పుళైక్కడై", titleEn: "Pasuram 14 — Ungal Puzhaikkadai", te: "ఉంగళ్ పుళైక్కడై త్తోట్టత్తు వావియుళ్\nశెంగళునీర్ వాయ్ నెగిళ్ందు ఆంబల్ వాయ్ కూంబిన కాణ్\nశెంగల్ పొడి క్కూఱై వెణ్బల్ తవత్తవర్\nతంగళ్ తిరుక్కోయిల్ శంగిడువాన్ పోగిన్ఱార్\nఎంగళై మున్నం ఎళుప్పువాన్ వాయ్ పేశుం\nనంగాయ్ ఎళుందిరాయ్ నాణాదాయ్ నావుడైయాయ్\nశంగొడు శక్కరమ్ ఏందుం తడక్కైయన్\nపంగయక్కణ్ణానై ప్పాడేలోరెమ్బావాయ్ ||", en: "Ungal puzhaikkadai thottathu vaaviyul...", meaningTe: "మీ పెరటి కొలనులో కలువలు వికసించాయి; మునులందరూ ఆలయాల్లో శంఖాలు పూరించుటకు వెళుతున్నారు. శంఖచక్రధారిని కీర్తించుటకు లేవమ్మా.", meaningEn: "Water lilies open in your garden pond and ascetics head to temples to blow conches; rise and praise the lotus-eyed bearer of conch and discus.", naivedyam: "పులిహోర (Pulihora)" },
       { day: 15, titleTe: "పాశురం 15 — ఎల్లే ఇళంకిళియే", titleEn: "Pasuram 15 — Elle Ilankiliye", te: "ఎల్లే ఇళంకిళియే ఇన్నముఱంగుదియో\nశిల్లెన్ఱళైయేన్మిన్ నంగైమీర్ పోదరుగిన్ఱేన్\nవల్లై ఉన్ కట్టురైగళ్ పండే ఉన్ వాయఱిదుం\nవల్లీర్గళ్ నీంగళే నానేదానాయిడుగ\nఒల్లై నీ పోదాయ్ ఉనక్కెన్న వేఱుడైయై\nఎల్లారుం పోందారో పోందార్ పోందెణ్ణిక్కొళ్\nవల్లానై కొన్ఱానై మాట్రారై మాట్రళిక్క\nవల్లానై మాయనై ప్పాడేలోరెమ్బావాయ్ ||", en: "Elle ilankiliye innamurangudiyo...", meaningTe: "ఓ లేత చిలుకవంటి చెలీ ఇంకా నిద్రిస్తున్నావా? కువలయాపీడమనే ఏనుగును సంహరించిన మాయావి శ్రీకృష్ణుని కీర్తించుటకు త్వరగా రా.", meaningEn: "O young parrot, still asleep? Come quickly to sing of the wondrous Lord who slew the mighty elephant Kuvalayapeeda.", naivedyam: "రవ్వ లడ్డూ (Rava Laddu)" },
-      { day: 16, titleTe: "పాశురం 16 — నాయగనాయ్ నిన్ఱ", titleEn: "Pasuram 16 — Nayaganaay Nindra", te: "నాయగనాయ్ నిన్ఱ నందగోపనుడైయ\nకోయిల్ కాప్పానే కొడిత్తోన్ఱుం తోరణ\nవాయిల్ కాప్పానే మణిక్కదవం తాళ్ తిఱవాయ్\nఆయర్ శిఱుమియరోముక్కు అఱైపఱై\nమాయన్ మణివణ్ణన్ నెన్నలే వాయ్ నేర్ందాన్\nతూయోమాయ్ వందోం తుయిలెళప్పాడువాన్\nవాయాల్ మున్నమున్నం మాట్రాదే అమ్మా నీ\nనేయ నిలైక్కదవం నీక్కేలోరెమ్బావాయ్ ||", en: "Nayanaay nindra Nandagopanudaiya...", meaningTe: "నందగోపుని భవన ద్వారపాలకుడా! మణిమయ ద్వారపు గడియను తీయుము; మేము నిష్కల్మషంగా శ్రీకృష్ణుని సుప్రభాతంతో మేల్కొలుపుటకు వచ్చాము.", meaningEn: "O guardian of Lord Nandagopa's mansion gate, unlatch the jeweled doors! We come in purity to awaken the sapphire-hued Lord with song.", naivedyam: "పాయసం (Payasam)" },
+      { day: 16, titleTe: "పాశురం 16 — నాయగనాయ్ నిన్ఱ", titleEn: "Pasuram 16 — Nayaganaay Nindra", te: "నాయగనాయ్ నిన్ఱ నందగోపనుడైయ\nకోయిల్ కాప్పానే కొడిత్తోన్ఱుం తోరణ\nవాయిల్ కాప్పానే మణిక్కదవం తాళ్ తిఱవాయ్\nఆయర్ శిఱుమియరోముక్కు అఱైపఱై\nమాయన్ మణివణ్ణన్ నెన్నలే వాయ్ నేర్ందాన్\nతూయోమాయ్ వందోం తుయిలెళప్పాడువాన్\nవాయాల్ మున్నమున్నం మాట్రాదే అమ్మా నీ\nనేయ నిలైక్కదవం నీక్కేలోరెమ్బావాయ్ ||", en: "Nayaganaay nindra Nandagopanudaiya...", meaningTe: "నందగోపుని భవన ద్వారపాలకుడా! మణిమయ ద్వారపు గడియను తీయుము; మేము నిష్కల్మషంగా శ్రీకృష్ణుని సుప్రభాతంతో మేల్కొలుపుటకు వచ్చాము.", meaningEn: "O guardian of Lord Nandagopa's mansion gate, unlatch the jeweled doors! We come in purity to awaken the sapphire-hued Lord with song.", naivedyam: "పాయసం (Payasam)" },
       { day: 17, titleTe: "పాశురం 17 — అంబరమే తణ్ణీరే", titleEn: "Pasuram 17 — Ambarame Thanneere", te: "అంబరమే తణ్ణీరే శోఱే అఱం శెయ్యుం\nఎம்பெరుమాన్ నందగోపాలా ఎళుందిరాయ్\nకొంబనార్క్కెల్లాం కొళుందే కులవిళక్కే\nఎம்பெరుమాట్టి యశోదాయ్ అఱివుఱాయ్\nఅంబరమూడఱుత్తు ఓంగి ఉలగళంద\nఉంబర్ కోమానే ఉఱంగాదెళుందిరాయ్\nశెంపొఱ్కళలడి చ్చెల్వా బలదేవా\nఉంబియుం నీయుం ఉఱంగేలోరెమ్బావాయ్ ||", en: "Ambarame thanneere sore aram seyyum...", meaningTe: "వస్త్ర, జల, అన్నదానములు చేయు నందగోపాలా, కులదీపమైన యశోదమ్మా, త్రివిక్రమా మరియు బలరామా — అందరూ మేల్కొనండి.", meaningEn: "Awaken O generous Nandagopa, gracious Yashoda, sky-spanning Trivikrama, and golden-ankleted Baladeva!", naivedyam: "దధ్యోదనం (Curd Rice)" },
       { day: 18, titleTe: "పాశురం 18 — ఉందు మదగళిట్రన్", titleEn: "Pasuram 18 — Undu Madagalitran", te: "ఉందు మదగళిట్రన్ ఓడాద తోళ్వలియన్\nనందగోపాలన్ మరుమగళే నప్పిన్నాయ్\nగందం కమళుం కుళలీ కడైతిఱవాయ్\nవందెంగుం కోళి అళైత్తన కాణ్ మాదవి\nప్పందల్ మేల్ పల్కాల్ కుయిలినంగళ్ కూవిన కాణ్\nపందార్ విరలి ఉన్ మైత్తునన్ పేర్ పాడ\nశెందామరై క్కైయాల్ శీరార్ వళైయొలిప్ప\nవందు తిఱవాయ్ మగిళ్ందేలోరెమ్బావాయ్ ||", en: "Undu madagalitran odaada tholvaliyan...", meaningTe: "నందగోపుని కోడలైన ఓ నీళాదేవీ (నప్పిన్నై)! కోళ్లు కూస్తున్నాయి, కోకిలలు పాడుతున్నాయి; నీ పద్మహస్తాల గాజులు గలగలలాడగా వచ్చి తలుపు తీయుము.", meaningEn: "O Nappinnai, daughter-in-law of mighty Nandagopa, cocks crow and cuckoos call; come with lotus hands and chiming bangles to open the door.", naivedyam: "చక్కెర పొంగలి (Sweet Pongal)" },
       { day: 19, titleTe: "పాశురం 19 — కుత్తువిళక్కెరియ", titleEn: "Pasuram 19 — Kuthuvilakkeriya", te: "కుత్తువిళక్కెరియ క్కోట్టుక్కాల్ కట్టిల్ మేల్\nమెత్తెన్ఱ పఞ్చశయనత్తిన్ మేలేఱి\nకొత్తలర్ పూంగుళల్ నప్పిన్నై కొంగైమేల్\nవైత్తు క్కిడంద మలర్ మార్పా వాయ్ తిఱవాయ్\nమైత్తడం కణ్ణినాయ్ నీయున్ మణాళనై\nఎత్తనై పోదుం తుయిలెళవొట్టాయ్ కాణ్\nఎత్తనైయేలుం పిరివాట్ర గిల్లైయాల్\nతత్తువమన్ఱు తగవేలోరెమ్బావాయ్ ||", en: "Kuthuvilakkeriya kottukkaal kattil mel...", meaningTe: "దీపకాంతుల మధ్య శయనించిన శ్రీకృష్ణా మరియు నీళాదేవీ! భక్తులను అనుగ్రహించుటకు కరుణతో కనులు తెరవండి.", meaningEn: "O broad-chested Lord resting beside Nappinnai under glowing lamps, open your eyes and bless your devotees.", naivedyam: "పరమాన్నం (Paramannam)" },
       { day: 20, titleTe: "పాశురం 20 — ముప్పత్తు మూవర్", titleEn: "Pasuram 20 — Muppathu Moovar", te: "ముప్పత్తు మూవర్ అమరర్క్కు మున్ శెన్ఱు\nకప్పం తవిర్క్కుం కలియే తుయిలెళాయ్\nశెప్పముడైయాయ్ తిఱలుడైయాయ్ శెట్రార్క్కు\nవెప్పం కొడుక్కుం విమలా తుయిలెళాయ్\nశెప్పన్న మెన్ములై చ్చెవ్వాయ్ శిఱుమరుంగుల్\nనప్పిన్నై నంగాయ్ తిరువే తుయిలెళాయ్\nఉక్కముం తట్టొళియుం తందున్ మణాళనై\nఇప్పోదే ఎమ్మై నీరాట్టేలోరెమ్బావాయ్ ||", en: "Muppathu moovar amararkku mun sendru...", meaningTe: "ముప్పదిమూడు కోట్ల దేవతల భయమును పోగొట్టు పరమాత్మా మరియు లక్ష్మీస్వరూపిణియైన నప్పిన్నై దేవీ — మేల్కొని మమ్ములను అనుగ్రహించండి.", meaningEn: "O Protector who dispels the fear of all thirty-three celestial hosts, and O Nappinnai incarnation of Sri Lakshmi, awaken and bless us.", naivedyam: "పులిహోర (Pulihora)" },
       { day: 21, titleTe: "పాశురం 21 — ఏట్ర కలంగళ్", titleEn: "Pasuram 21 — Etra Kalangal", te: "ఏట్ర కలంగళ్ ఎదిర్పొంగి మీదళిప్ప\nమాట్రాదే పాల్ శొరియుం వళ్ళల్ పెరుంపశుక్కళ్\nఆట్రప్పడైత్తాన్ మగనే అఱివుఱాయ్\nఊట్రముడైయాయ్ పెరియాయ్ ఉలగినిల్\nతోట్రమాయ్ నిన్ఱ శుడరే తుయిలెళాయ్\nమాట్రార్ ఉనక్కు వలితొలైందు ఉన్ వాశఱ్కణ్\nఆట్రాదు వందు ఉన్ అడిపణియుమాపోలే\nపోట్రియాం వందోం పుగళ్ందేలోరెమ్బావాయ్ ||", en: "Etra kalangal edirpongi meedalippa...", meaningTe: "కుండలు పొంగిపొర్లునట్లు పాలు ఇచ్చు గోసంపద కలిగిన నందగోప కుమారా! శత్రువులు సైతం నీ పాదాలను ఆశ్రయించినట్లు మేము శరణు వేడుచున్నాము.", meaningEn: "Son of the owner of bounteous cows whose milk overflows every vessel, radiant Light of the universe, awaken as we surrender at your feet.", naivedyam: "క్షీరాన్నం (Ksheerannam)" },
       { day: 22, titleTe: "పాశురం 22 — అంగణ్ మా ఞాలత్తు", titleEn: "Pasuram 22 — Angan Maa Gnaalathu", te: "అంగణ్ మా ఞాలత్తు అరశర్ అభిమాన\nబంగమాయ్ వందు నిన్ పళ్ళిక్కట్టిఱ్కీళే\nశంగమిరుప్పార్ పోల్ వందు తలైప్పెయ్దోం\nకింగిణి వాయ్ చ్చెయ్ద తామరై ప్పూప్పోలే\nశెంగణ్ శిఱుచ్చిఱిదే ఎమ్మేల్ విళియావో\nతింగళుమ్ ఆదిత్తియనుమ్ ఎళుందాఱ్పోల్\nఅంగణ్ ఇరండుం కొండు ఎంగళ్ మేల్ నోక్కుదియేల్\nఎంగళ్ మేల్ శాపం ఇళిందేలోరెమ్బావాయ్ ||", en: "Angan maa gnaalathu arasar abhimaana...", meaningTe: "చంద్రసూర్యులు ఒకేసారి ఉదయించినట్లు నీ దివ్య కరుణా కటాక్ష వీక్షణాలు మాపై ప్రసరించినచో మా పాపశాపములన్నీ తొలగిపోవును.", meaningEn: "If your two lotus eyes open upon us like the simultaneous rising of the Sun and Moon, every blemish and curse upon us vanishes.", naivedyam: "బెల్లం పొంగలి (Jaggery Pongal)" },
-      { day: 23, titleTe: "పాశురం 23 — మారిమలై ముళైంజిళ్", titleEn: "Pasuram 23 — Maari Malai Muzhainjil", te: "మారిమలై ముళైంజిళ్ మన్ని క్కిడందుఱంగుం\nశీరియ శింగం అఱివుట్రు త్తీవిళిత్తు\nవేరి మయిర్ పొంగ ఎప్పాడుం పేర్ందుదఱి\nమూరి నిమిర్ందు ముళంగి ప్పుఱప్పట్టు\nపోదరుమా పోలే నీ పూవైప్పూవణ్ణా ఉన్\nకోయిల్ నిన్ఱు ఇఙ్ஙనే పోందరుళి క్కోప్పుడైయ\nశీరియ శింగాశనత్తిరుందు యాం వంద\nకారియం ఆరాయ్ందరుళేలోరెమ్బావాయ్ ||", en: "Maari malai muzhainjil manni kidandurangum...", meaningTe: "వర్షాకాలంలో పర్వత గుహలో నిద్రించి, గర్జిస్తూ బయటకు వచ్చే సింహం వలె నీవు సింహాసనంపై ఆసీనుడవై మా ప్రార్థనను ఆలకించుము.", meaningEn: "Like a majestic lion emerging from a mountain cave after the rains, come forth in splendor, take your lion throne, and grant our prayer.", naivedyam: "కదంబం & అప్పాలు (Kadambam & Appam)" },
+      { day: 23, titleTe: "పాశురం 23 — మారిమలై ముళైంజిళ్", titleEn: "Pasuram 23 — Maari Malai Muzhainjil", te: "మారిమలై ముళైంజిళ్ మన్ని క్కిడందుఱంగుం\nశీరియ శింగం అఱివుట్రు త్తీవిళిత్తు\nవేరి మయిర్ పొంగ ఎప్పాడుం పేర్ందుదఱి\nమూరి నిమిర్ందు ముళంగి ప్పుఱప్పట్టు\nపోదరుమా పోలే నీ పూవైప్పూవణ్ణా ఉన్\nకోయిల్ నిన్ఱు ఇఙ్ఞనే పోందరుళి క్కోప్పుడైయ\nశీరియ శింగాశనత్తిరుందు యాం వంద\nకారియం ఆరాయ్ందరుళేలోరెమ్బావాయ్ ||", en: "Maari malai muzhainjil manni kidandurangum...", meaningTe: "వర్షాకాలంలో పర్వత గుహలో నిద్రించి, గర్జిస్తూ బయటకు వచ్చే సింహం వలె నీవు సింహాసనంపై ఆసీనుడవై మా ప్రార్థనను ఆలకించుము.", meaningEn: "Like a majestic lion emerging from a mountain cave after the rains, come forth in splendor, take your lion throne, and grant our prayer.", naivedyam: "కదంబం & అప్పాలు (Kadambam & Appam)" },
       { day: 24, titleTe: "పాశురం 24 — అన్ఱు ఇవ్వులగం", titleEn: "Pasuram 24 — Andru Ivvulagam", te: "అన్ఱు ఇవ్వులగం అళందాయ్ అడిపోట్రి\nశెన్ఱంగు త్తెన్నిలంగై శెట్రాయ్ తిఱల్ పోట్రి\nపొన్ఱ చ్చగడమ్ ఉదైత్తాయ్ పుగళ్ పోట్రి\nకన్ఱు కుణిలా వెఱిందాయ్ కళల్ పోట్రి\nకున్ఱు కుడైయాయ్ ఎడుత్తాయ్ గుణం పోట్రి\nవెన్ఱు పగై కెడుక్కుం నిన్ కైయిల్ వేల్ పోట్రి\nఎన్ఱెన్ఱున్ శేవగమే ఏత్తి ప్పఱై కొళ్వాన్\nఇన్ఱు యాం వందోం ఇరంగేలోరెమ్బావాయ్ ||", en: "Andru ivvulagam alandhaay adi potri...", meaningTe: "లోకాలను కొలిచిన పాదాలకు, లంకను జయించిన పరాక్రమానికి, శకటాసురుని తన్నిన కీర్తికి, గోవర్ధనగిరిని ఎత్తిన గుణానికి మంగళాశాసనములు.", meaningEn: "Praise to your feet that measured the earth, your valor at Lanka, your triumph over Sakatasura, and your grace in lifting Govardhana!", naivedyam: "వడ & పాయసం (Vada & Payasam)" },
       { day: 25, titleTe: "పాశురం 25 — ఒరుత్తి మగనాయ్", titleEn: "Pasuram 25 — Oruthi Maganaay", te: "ఒరుత్తి మగనాయ్ ప్పిఱందు ఓరిరవిల్\nఒరుత్తి మగనాయ్ ఒళిత్తు వళర\nతరిక్కిలానాగి త్తాన్ తీంగు నినైంద\nకరుత్తై ప్పిళైప్పిత్తు క్కంజన్ వయిట్రిల్\nనెరుప్పెన్న నిన్ఱ నెడుమాలే ఉన్నై\nఅరుత్తిత్తు వందోం పఱై తరుదియాగిల్\nతిరుత్తక్క శెల్వముం శేవగముం యాం పాడి\nవరుత్తముం తీర్ందు మగిళ్ందేలోరెమ్బావాయ్ ||", en: "Oruthi maganaay pirandu oriravil...", meaningTe: "దేవకికి జన్మించి, ఒకే రాత్రిలో యశోద ఇంట పెరిగి, కంసుని గర్వమణచిన శ్రీకృష్ణా! నీ కైంకర్య భాగ్యాన్ని ప్రసాదించి మా దుఃఖాలను తొలగించుము.", meaningEn: "Born to Devaki and raised by Yashoda in a single night to humble Kamsa, grant us eternal service so all sorrow departs in joy.", naivedyam: "దధ్యోదనం (Curd Rice)" },
       { day: 26, titleTe: "పాశురం 26 — మాలే మణివణ్ణా", titleEn: "Pasuram 26 — Maale Manivanna", te: "మాలే మణివణ్ణా మార్గళి నీరాడువాన్\nమేలైయార్ శెయ్వనగళ్ వేండువన కేట్టియేల్\nఞాలత్తైయెల్లాం నడుంగ మురల్వన\nపాలన్న వణ్ణత్తు ఉన్ పాఞ్చజన్నియమే\nపోల్వన శంగంగళ్ పోయ్ప్పాడుడైయనవే\nశాలప్పెరుం పఱైయే పల్లాండిశైప్పారే\nకోల విళక్కే కొడియే వితానమే\nఆలినిలైయాయ్ అరుళేలోరెమ్బావాయ్ ||", en: "Maale manivannaa margazhi neeraaduvaan...", meaningTe: "వటపత్రశాయి! మా ధనుర్మాస వ్రతానికి నీ పాంచజన్య శంఖము, మంగళవాద్యాలు, దీపాలు, ధ్వజము మరియు నీ అనుగ్రహమే మాకు కావలసిన వస్తువులు.", meaningEn: "O sapphire-hued Lord resting on the banyan leaf, grant us conches like Panchajanya, auspicious lamps, banners, and your divine grace.", naivedyam: "చక్కెర పొంగలి (Sweet Pongal)" },
@@ -797,9 +784,6 @@
       { day: 30, titleTe: "పాశురం 30 — వంగక్కడల్ కడైంద", titleEn: "Pasuram 30 — Vangakkadal Kadainda", te: "వంగక్కడల్ కడైంద మాధవనై క్కేశవనై\nతింగళ్ తిరుముగత్తు చ్చేయిళైయార్ శెన్ఱిఱైంజి\nఅంగప్పఱై కొండ వాట్రై అణిపుదువై\nపైంగమల త్తణ్ణెరియల్ పట్టర్ పిరాన్ కోదై శొన్న\nశంగ త్తమిళ్ మాలై ముప్పదుం తప్పామే\nఇంగు ఇప్పరిశుఱైప్పార్ ఈరిరండు మాల్వరైత్తోళ్\nశెంగణ్ తిరుముగత్తు చ్చెల్వ త్తిరుమాలాల్\nఎంగుం తిరువరుళ్ పెట్రు ఇన్బుఱువరేలోరెమ్బావాయ్ ||", en: "Vangakkadal kadainda Madhavanai Kesavanai...", meaningTe: "విష్ణుచిత్తుల పుత్రిక గోదాదేవి గానం చేసిన ఈ ముప్పది పాశురాల మాలను భక్తితో పఠించువారు శ్రీమన్నారాయణుని దివ్యానుగ్రహం పొంది సర్వసుఖాలను పొందెదరు.", meaningEn: "Those who recite without fail this garland of thirty verses sung by Goda, daughter of Vishnuchitta of Srivilliputhur, attain the boundless grace and bliss of Lord Narayana.", naivedyam: "మహా నైవేద్యం — చక్కెర పొంగలి, దధ్యోదనం, పులిహోర, వడలు" }
     ];
 
-    /* =========================================================================
-       2. STATE & STORAGE (V8 WITH AUTOMATIC MIGRATION)
-       ========================================================================= */
     const STORAGE_KEYS = {
       prefs: "tp_v8_prefs",
       loc: "tp_v8_location",
@@ -821,6 +805,13 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("status-toast");
+      if (!el) return;
+      el.innerHTML = `<span>${escapeHtml(msg)}</span><button class="btn btn-sm" onclick="this.parentElement.classList.remove('show')">✕</button>`;
+      el.classList.add("show");
     }
 
     let state = {
@@ -863,9 +854,6 @@
       } catch (e) {}
     }
 
-    /* =========================================================================
-       3. NASA JPL DE440 / ELP2000-82B & ISRO CHITRAPAKSHA EPHEMERIS ENGINE
-       ========================================================================= */
     function getZonedNowParts(tz) {
       try {
         const now = new Date();
@@ -906,23 +894,14 @@
           return sign * (hrs + mins / 60);
         }
       } catch (e) {}
-      return Math.round(state.location.lon / 15 * 2) / 2;
+      return Math.round((state.location.lon / 15) * 2) / 2;
     }
 
-    function toJulianDay(utcMs) {
-      return utcMs / 86400000 + 2440587.5;
-    }
+    function toJulianDay(utcMs) { return utcMs / 86400000 + 2440587.5; }
+    function norm360(deg) { let x = deg % 360; return x < 0 ? x + 360 : x; }
 
-    function norm360(deg) {
-      let x = deg % 360;
-      return x < 0 ? x + 360 : x;
-    }
-
-    // NASA JPL DE440 / Meeus Solar & ELP2000-82B Lunar Longitudes + ISRO Chitrapaksha Ayanamsa
     function computeEphemerisAtJD(jd) {
       const T = (jd - 2451545.0) / 36525.0;
-
-      // Solar mean longitude & anomaly (degrees)
       const L0 = norm360(280.46646 + 36000.76983 * T + 0.0003032 * T * T);
       const M = norm360(357.52911 + 35999.05029 * T - 0.0001537 * T * T);
       const Mrad = M * Math.PI / 180;
@@ -931,7 +910,6 @@
               + 0.000289 * Math.sin(3 * Mrad);
       const sunTrueLon = norm360(L0 + C);
 
-      // Lunar ELP2000-82B principal terms
       const Lp = norm360(218.3164477 + 481267.88123421 * T - 0.0015786 * T * T);
       const D  = norm360(297.8501921 + 445267.1114034 * T - 0.0018819 * T * T);
       const Mp = norm360(134.9633964 + 477198.8675055 * T + 0.0087414 * T * T);
@@ -952,25 +930,20 @@
         + 0.045758 * Math.sin((2 * D - M) * d2r)
       );
 
-      // ISRO Rashtriya Panchang Chitrapaksha (Lahiri) Ayanamsa
       const ayanamsa = 23.853056 + 1.396971 * T + 0.000308 * T * T;
-
       const siderealSun = norm360(sunTrueLon - ayanamsa);
       const siderealMoon = norm360(moonLon - ayanamsa);
       const elongation = norm360(moonLon - sunTrueLon);
 
-      const tithiFloat = elongation / 12.0; // 0..30
-      const nakshatraFloat = siderealMoon / (360 / 27); // 0..27
-      const yogaFloat = norm360(siderealSun + siderealMoon) / (360 / 27); // 0..27
-      const karanaFloat = elongation / 6.0; // 0..60
-
       return {
         jd, ayanamsa, sunTrueLon, moonLon, siderealSun, siderealMoon,
-        tithiFloat, nakshatraFloat, yogaFloat, karanaFloat
+        tithiFloat: elongation / 12.0,
+        nakshatraFloat: siderealMoon / (360 / 27),
+        yogaFloat: norm360(siderealSun + siderealMoon) / (360 / 27),
+        karanaFloat: elongation / 6.0
       };
     }
 
-    // NOAA / NASA Solar Sunrise & Sunset Algorithm for exact Earth Coordinates
     function computeSolarTimes(isoDate, lat, lon, tzOffset) {
       const [y, m, d] = isoDate.split("-").map(Number);
       const utcMid = Date.UTC(y, m - 1, d, 12, 0, 0);
@@ -993,17 +966,13 @@
 
       const jRise = jTransit - omega0 / 360.0;
       const jSet = jTransit + omega0 / 360.0;
-
       const riseUtcMs = (jRise - 2440587.5) * 86400000;
       const setUtcMs = (jSet - 2440587.5) * 86400000;
-
       const dayStartUtcMs = Date.UTC(y, m - 1, d, 0, 0, 0) - tzOffset * 3600000;
-      const sunriseMin = Math.round((riseUtcMs - dayStartUtcMs) / 60000);
-      const sunsetMin = Math.round((setUtcMs - dayStartUtcMs) / 60000);
 
       return {
-        sunriseMin: Math.max(180, Math.min(600, sunriseMin)),
-        sunsetMin: Math.max(900, Math.min(1320, sunsetMin)),
+        sunriseMin: Math.max(180, Math.min(600, Math.round((riseUtcMs - dayStartUtcMs) / 60000))),
+        sunsetMin: Math.max(900, Math.min(1320, Math.round((setUtcMs - dayStartUtcMs) / 60000))),
         riseUtcMs,
         setUtcMs
       };
@@ -1018,8 +987,7 @@
       return `${String(h12).padStart(2, "0")}:${String(mm).padStart(2, "0")} ${ampm}`;
     }
 
-    // Binary-search root solver for exact Tithi / Nakshatra / Yoga transition timestamp
-    function solveBoundaryTime(startUtcMs, accessorFn, spanCount, tzOffset, dayStartUtcMs) {
+    function solveBoundaryTime(startUtcMs, accessorFn, spanCount, dayStartUtcMs) {
       const startVal = accessorFn(computeEphemerisAtJD(toJulianDay(startUtcMs)));
       const targetIdx = (Math.floor(startVal) + 1) % spanCount;
       let lo = startUtcMs;
@@ -1031,10 +999,8 @@
         else hi = mid;
       }
       const endMin = (hi - dayStartUtcMs) / 60000;
-      const nextDayTag = endMin >= 1440 ? " (+1d)" : "";
       return {
-        endTimeStr: fmtMin(endMin) + nextDayTag,
-        endMinutesFromDayStart: endMin,
+        endTimeStr: fmtMin(endMin) + (endMin >= 1440 ? " (+1d)" : ""),
         nextIdx: targetIdx
       };
     }
@@ -1056,7 +1022,6 @@
       const weekday = WEEKDAYS[weekdayIdx];
       const samvatsaram = resolveSamvatsaram(isoDate);
 
-      // Tithi (0..29)
       const tithiNum = Math.floor(eph.tithiFloat) % 30;
       const isKrishna = tithiNum >= 15;
       const paksham = isKrishna
@@ -1064,30 +1029,22 @@
         : { te: "శుక్ల పక్షం", en: "Shukla Paksha" };
       const tithi15Idx = tithiNum % 15;
       const tithiMeta = TITHIS[tithi15Idx];
-      const tithiBoundary = solveBoundaryTime(solar.riseUtcMs, e => e.tithiFloat, 30, tzOffset, dayStartUtcMs);
-      const nextTithiMeta = TITHIS[tithiBoundary.nextIdx % 15];
+      const tithiBoundary = solveBoundaryTime(solar.riseUtcMs, e => e.tithiFloat, 30, dayStartUtcMs);
 
-      // Nakshatra (0..26)
       const nakIdx = Math.floor(eph.nakshatraFloat) % 27;
       const nakMeta = NAKSHATRAS[nakIdx];
-      const nakBoundary = solveBoundaryTime(solar.riseUtcMs, e => e.nakshatraFloat, 27, tzOffset, dayStartUtcMs);
-      const nextNakMeta = NAKSHATRAS[nakBoundary.nextIdx];
+      const nakBoundary = solveBoundaryTime(solar.riseUtcMs, e => e.nakshatraFloat, 27, dayStartUtcMs);
 
-      // Yoga & Karana
       const yogaIdx = Math.floor(eph.yogaFloat) % 27;
       const karanaStep = Math.floor(eph.karanaFloat) % 60;
       const karanaIdx = karanaStep === 0 ? 10 : karanaStep >= 57 ? (karanaStep - 57 + 7) : ((karanaStep - 1) % 7);
 
-      // Amanta Lunar Masam derived from sidereal Sun Rashi + lunar phase
       const sunRashiIdx = Math.floor(eph.siderealSun / 30) % 12;
-      const masamIdx = (sunRashiIdx + (isKrishna && tithi15Idx > 10 ? 0 : 0)) % 12;
-      const masam = TELUGU_MASAMS[masamIdx];
+      const masam = TELUGU_MASAMS[sunRashiIdx % 12];
 
-      // Ayanam & Ritu
       const ayanam = (eph.siderealSun >= 270 || eph.siderealSun < 90)
         ? { te: "ఉత్తరాయణం", en: "Uttarayanam" }
         : { te: "దక్షిణాయనం", en: "Dakshinayanam" };
-      const rituIdx = Math.floor(eph.siderealSun / 60) % 6;
       const RITUS = [
         { te: "వసంత ఋతువు", en: "Vasanta Ritu" },
         { te: "గ్రీష్మ ఋతువు", en: "Grishma Ritu" },
@@ -1096,9 +1053,8 @@
         { te: "హేమంత ఋతువు", en: "Hemanta Ritu" },
         { te: "శిశిర ఋతువు", en: "Shishira Ritu" }
       ];
-      const ritu = RITUS[rituIdx];
+      const ritu = RITUS[Math.floor(eph.siderealSun / 60) % 6];
 
-      // Day duration & Rahu / Yamagandam / Gulikai / Brahma / Abhijit Muhurthams
       const daySpan = solar.sunsetMin - solar.sunriseMin;
       const octant = daySpan / 8;
       const RAHU_OCT = [7, 1, 6, 4, 5, 3, 2];
@@ -1116,8 +1072,8 @@
 
       return {
         isoDate, weekdayIdx, weekday, samvatsaram, masam, paksham, ayanam, ritu,
-        tithiNum, tithiMeta, tithiEnd: tithiBoundary.endTimeStr, nextTithiMeta,
-        nakIdx, nakMeta, nakEnd: nakBoundary.endTimeStr, nextNakMeta,
+        tithiNum, tithiMeta, tithiEnd: tithiBoundary.endTimeStr,
+        nakIdx, nakMeta, nakEnd: nakBoundary.endTimeStr,
         yoga: YOGAS[yogaIdx], karana: KARANAS[karanaIdx],
         ayanamsaDeg: eph.ayanamsa.toFixed(4),
         siderealSunDeg: eph.siderealSun.toFixed(2),
@@ -1131,20 +1087,18 @@
         rahuWindow: `${fmtMin(rahuStart)} – ${fmtMin(rahuStart + octant)}`,
         yamaWindow: `${fmtMin(yamaStart)} – ${fmtMin(yamaStart + octant)}`,
         guliWindow: `${fmtMin(guliStart)} – ${fmtMin(guliStart + octant)}`,
-        rahuStart, rahuEnd: rahuStart + octant,
-        abhijitStart, abhijitEnd
+        rahuStart, rahuEnd: rahuStart + octant
       };
     }
 
     function computeTarabalam(dayNakIdx, janmaNakIdx) {
       const dist = (dayNakIdx - janmaNakIdx + 27) % 27;
-      const taraIdx = dist % 9;
-      return TARABALAM_TABLE[taraIdx];
+      return TARABALAM_TABLE[dist % 9];
     }
 
     function computeLiveHoraAndChoghadiya(panch, nowMin) {
       const HORA_LORDS = ["సూర్య (Sun)", "శుక్ర (Venus)", "బుధ (Mercury)", "చంద్ర (Moon)", "శని (Saturn)", "గురు (Jupiter)", "కుజ (Mars)"];
-      const DAY_START_LORD = [0, 3, 6, 2, 5, 1, 4]; // Sun, Mon, Tue, Wed, Thu, Fri, Sat
+      const DAY_START_LORD = [0, 3, 6, 2, 5, 1, 4];
       const isDay = nowMin >= panch.sunriseMin && nowMin < panch.sunsetMin;
       const span = isDay ? (panch.sunsetMin - panch.sunriseMin) : (1440 - (panch.sunsetMin - panch.sunriseMin));
       const slotLen = span / 12;
@@ -1160,23 +1114,20 @@
       ];
       const chogIdx = (panch.weekdayIdx * 2 + Math.floor(elapsed / (span / 8))) % 7;
       const [chogName, chogStatus] = DAY_CHOG[chogIdx];
-
       return { horaLord, chogName, chogStatus, remMin };
     }
 
     function computeTiruppavaiCountdown(isoDate) {
       const [y, m, d] = isoDate.split("-").map(Number);
       const cur = Date.UTC(y, m - 1, d);
-      // Dhanurmasam traditionally begins Dec 16
-      let startYear = (m === 1 && d <= 15) ? y - 1 : y;
+      const startYear = (m === 1 && d <= 15) ? y - 1 : y;
       const dhanurStart = Date.UTC(startYear, 11, 16);
       const diffDays = Math.floor((cur - dhanurStart) / 86400000);
       if (diffDays >= 0 && diffDays < 30) {
         return { active: true, dayNum: diffDays + 1, daysRemaining: 29 - diffDays };
       }
       const nextStart = diffDays < 0 ? dhanurStart : Date.UTC(y, 11, 16);
-      const daysUntil = Math.max(1, Math.ceil((nextStart - cur) / 86400000));
-      return { active: false, daysUntil };
+      return { active: false, daysUntil: Math.max(1, Math.ceil((nextStart - cur) / 86400000)) };
     }
 
     function buildVaidikaSankalpam(panch) {
@@ -1200,9 +1151,6 @@
       return { te, en };
     }
 
-    /* =========================================================================
-       4. WEB AUDIO BELL / TANPURA & WEB SPEECH RECITATION
-       ========================================================================= */
     let audioCtx = null;
     let tanpuraNodes = null;
 
@@ -1250,7 +1198,7 @@
         const master = ctx.createGain();
         master.gain.setValueAtTime(0.06, ctx.currentTime);
         master.connect(ctx.destination);
-        const freqs = [130.81, 196.00, 261.63, 261.63]; // C3 G3 C4 C4
+        const freqs = [130.81, 196.00, 261.63, 261.63];
         tanpuraNodes = freqs.map((f, i) => {
           const osc = ctx.createOscillator();
           osc.type = i % 2 === 0 ? "sawtooth" : "triangle";
@@ -1269,15 +1217,13 @@
     }
 
     function stopSpeech() {
-      try {
-        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-      } catch (e) {}
+      try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
       state.speakingId = null;
     }
 
     function toggleSpeech(id, text, langCode) {
       if (!("speechSynthesis" in window)) {
-        alert("Speech recitation is not supported in this browser.");
+        showToast("Speech recitation is not supported in this browser.");
         return;
       }
       if (state.speakingId === id) {
@@ -1296,23 +1242,17 @@
       render();
     }
 
-    /* =========================================================================
-       5. INTERACTIVE ACTIONS & NAVIGATION
-       ========================================================================= */
     function switchTab(tab) {
       stopSpeech();
       state.tab = tab;
-      document.querySelectorAll(".nav-btn").forEach(b => {
-        b.classList.toggle("active", b.dataset.tab === tab);
-      });
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
       render();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function cycleLang() {
       const order = ["both", "te", "en"];
-      const next = order[(order.indexOf(state.prefs.lang) + 1) % order.length];
-      state.prefs.lang = next;
+      state.prefs.lang = order[(order.indexOf(state.prefs.lang) + 1) % order.length];
       saveState();
       render();
     }
@@ -1342,10 +1282,9 @@
       document.getElementById("custom-lon").value = state.location.lon;
       document.getElementById("custom-city-name").value = state.location.name;
       document.getElementById("custom-tz").value = state.location.tz;
-      const list = document.getElementById("preset-cities-list");
-      list.innerHTML = PRESET_CITIES.map(c => `
-        <button class="btn btn-sm" onclick="selectPresetCity('${c.id}')">📍 ${escapeHtml(c.name)}</button>
-      `).join("");
+      document.getElementById("preset-cities-list").innerHTML = PRESET_CITIES.map(c =>
+        `<button class="btn btn-sm" onclick="selectPresetCity('${c.id}')">📍 ${escapeHtml(c.name)}</button>`
+      ).join("");
       document.body.classList.add("modal-open");
       document.getElementById("location-modal").classList.add("open");
     }
@@ -1371,7 +1310,7 @@
       const name = document.getElementById("custom-city-name").value.trim() || "Custom Location";
       const tz = document.getElementById("custom-tz").value;
       if (isNaN(lat) || isNaN(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180) {
-        alert("Please enter valid Latitude (-90 to 90) and Longitude (-180 to 180).");
+        showToast("Please enter valid Latitude (-90 to 90) and Longitude (-180 to 180).");
         return;
       }
       state.location = {
@@ -1388,7 +1327,7 @@
 
     function detectLiveGPS() {
       if (!("geolocation" in navigator)) {
-        alert("Geolocation is not supported on this device.");
+        showToast("Geolocation is not supported on this device.");
         return;
       }
       navigator.geolocation.getCurrentPosition(
@@ -1410,15 +1349,15 @@
           saveState();
           closeLocationModal();
           render();
+          showToast(`Live GPS updated: ${lat}°N, ${lon}°E`);
         },
         err => {
-          alert("Unable to fetch GPS location (" + err.message + "). Please check location permissions or enter coordinates manually.");
+          showToast("GPS unavailable (" + err.message + "). Enter coordinates or pick a city.");
         },
         { enableHighAccuracy: true, timeout: 10000 }
       );
     }
 
-    // Live in-place Sankalpam update so typing never drops mobile keyboard focus
     function updateProfileField(field, value) {
       state.profile[field] = value;
       saveState();
@@ -1434,8 +1373,8 @@
       const panch = computePanchangam(state.activeIsoDate, state.location);
       const sank = buildVaidikaSankalpam(panch);
       const txt = `${sank.te}\n\n${sank.en}\n— Astrology VSA (Sponsored by Swamiverse)`;
-      if (navigator.clipboard) navigator.clipboard.writeText(txt);
-      alert("Vaidika Sankalpam copied!");
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+      showToast("Vaidika Sankalpam copied!");
     }
 
     function shareDailyCard() {
@@ -1445,14 +1384,11 @@
       if (navigator.share) {
         navigator.share({ title: "Astrology VSA Panchangam", text: txt }).catch(() => {});
       } else {
-        if (navigator.clipboard) navigator.clipboard.writeText(txt);
-        alert("Daily Panchangam & Sankalpam card copied to clipboard!");
+        if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+        showToast("Daily Panchangam & Sankalpam card copied!");
       }
     }
 
-    /* =========================================================================
-       6. BRAHMA MUHURTHAM ALARM & .ICS EXPORT
-       ========================================================================= */
     function toggleBmAlarm() {
       state.alarm.enabled = !state.alarm.enabled;
       if (state.alarm.enabled && "Notification" in window && Notification.permission === "default") {
@@ -1469,10 +1405,12 @@
       render();
     }
 
-    function setAlarmCustomTime(val) {
-      state.alarm.customTime = val;
-      saveState();
-      render();
+    function getEffectiveAlarmMin(panch) {
+      if (state.alarm.customTime && state.alarm.customTime.includes(":")) {
+        const [h, m] = state.alarm.customTime.split(":").map(Number);
+        return h * 60 + m;
+      }
+      return ((panch.bmStart - state.alarm.offsetMin) + 1440) % 1440;
     }
 
     function downloadAlarmICS(panch) {
@@ -1481,24 +1419,13 @@
       const mm = String(alarmMin % 60).padStart(2, "0");
       const dateCompact = panch.isoDate.replace(/-/g, "");
       const ics = [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        "PRODID:-//Astrology VSA//Swamiverse//EN",
-        "BEGIN:VEVENT",
-        `UID:bm-alarm-${Date.now()}@astrologyvsa`,
-        `DTSTAMP:${dateCompact}T000000Z`,
-        `DTSTART:${dateCompact}T${hh}${mm}00`,
-        `DTEND:${dateCompact}T${hh}${mm}00`,
-        "RRULE:FREQ=DAILY",
-        "SUMMARY:🪷 Brahma Muhurtham Puja & Tiruppavai (Astrology VSA)",
+        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Astrology VSA//Swamiverse//EN",
+        "BEGIN:VEVENT", `UID:bm-alarm-${Date.now()}@astrologyvsa`,
+        `DTSTAMP:${dateCompact}T000000Z`, `DTSTART:${dateCompact}T${hh}${mm}00`, `DTEND:${dateCompact}T${hh}${mm}00`,
+        "RRULE:FREQ=DAILY", "SUMMARY:🪷 Brahma Muhurtham Puja & Tiruppavai (Astrology VSA)",
         "DESCRIPTION:Daily Brahma Muhurtham alarm for Suprabhatam, Tiruppavai & Nitya Puja — Sponsored by Swamiverse.",
-        "BEGIN:VALARM",
-        "TRIGGER:-PT0M",
-        "ACTION:DISPLAY",
-        "DESCRIPTION:Brahma Muhurtham Puja Time",
-        "END:VALARM",
-        "END:VEVENT",
-        "END:VCALENDAR"
+        "BEGIN:VALARM", "TRIGGER:-PT0M", "ACTION:DISPLAY", "DESCRIPTION:Brahma Muhurtham Puja Time", "END:VALARM",
+        "END:VEVENT", "END:VCALENDAR"
       ].join("\r\n");
       const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
       const url = URL.createObjectURL(blob);
@@ -1507,14 +1434,6 @@
       a.download = "Brahma_Muhurtham_Daily_Alarm.ics";
       a.click();
       URL.revokeObjectURL(url);
-    }
-
-    function getEffectiveAlarmMin(panch) {
-      if (state.alarm.customTime && state.alarm.customTime.includes(":")) {
-        const [h, m] = state.alarm.customTime.split(":").map(Number);
-        return h * 60 + m;
-      }
-      return ((panch.bmStart - state.alarm.offsetMin) + 1440) % 1440;
     }
 
     function snoozeAlarm() {
@@ -1528,20 +1447,11 @@
       switchTab("puja");
     }
 
-    /* =========================================================================
-       7. BACKUP & RESTORE
-       ========================================================================= */
     function exportBackupJSON() {
       const payload = {
-        version: "V8",
-        exportedAt: new Date().toISOString(),
-        prefs: state.prefs,
-        location: state.location,
-        profile: state.profile,
-        progress: state.progress,
-        mantra: state.mantra,
-        puja: state.puja,
-        alarm: state.alarm
+        version: "V8", exportedAt: new Date().toISOString(),
+        prefs: state.prefs, location: state.location, profile: state.profile,
+        progress: state.progress, mantra: state.mantra, puja: state.puja, alarm: state.alarm
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
@@ -1569,17 +1479,14 @@
           saveState();
           closeLocationModal();
           render();
-          alert("Backup restored successfully!");
+          showToast("Backup restored successfully!");
         } catch (e) {
-          alert("Invalid JSON backup file.");
+          showToast("Invalid JSON backup file.");
         }
       };
       reader.readAsText(file);
     }
 
-    /* =========================================================================
-       8. VIEW RENDERERS (TODAY, TIRUPPAVAI, PUJA, MANTRA, PANCHANG)
-       ========================================================================= */
     function bi(te, en) {
       const mode = state.prefs.lang;
       if (mode === "te") return escapeHtml(te);
@@ -1595,7 +1502,6 @@
       const isRahuNow = zonedNow.minutesOfDay >= panch.rahuStart && zonedNow.minutesOfDay <= panch.rahuEnd;
 
       return `
-        <!-- Live Coordinate Panchangam Summary -->
         <section class="card card-gold">
           <div class="card-header">
             <h2 class="card-title">🪐 ${bi("నేటి దృక్ పంచాంగం", "Today's Drik Panchangam")}</h2>
@@ -1630,7 +1536,6 @@
           </div>
         </section>
 
-        <!-- Janma Nakshatra & 9-Fold Tarabalam -->
         <section class="card">
           <div class="card-header">
             <h2 class="card-title">⭐ ${bi("జన్మ నక్షత్ర తారాబలం", "Tarabalam Finder")}</h2>
@@ -1644,7 +1549,6 @@
           </p>
         </section>
 
-        <!-- Personalized Vaidika Sankalpam -->
         <section class="card">
           <div class="card-header">
             <h2 class="card-title">🙏 ${bi("వైదిక సంకల్పం", "Vaidika Sankalpam")}</h2>
@@ -1660,6 +1564,10 @@
               <input type="text" value="${escapeHtml(state.profile.name)}" placeholder="మీ పేరు / Your Name" oninput="updateProfileField('name', this.value)" />
             </div>
           </div>
+          <div class="grid-2" style="margin-bottom:8px;">
+            <button class="btn btn-sm ${state.profile.familyScope === "family" ? "btn-primary" : ""}" onclick="updateProfileField('familyScope','family');render();">👨‍👩‍👧‍👦 సహకుటుంబస్య (Family)</button>
+            <button class="btn btn-sm ${state.profile.familyScope === "self" ? "btn-primary" : ""}" onclick="updateProfileField('familyScope','self');render();">🧘 మమ ఆత్మనః (Self)</button>
+          </div>
           <div class="sankalpam-box">
             <div id="live-sankalpam-te" style="font-weight:600;margin-bottom:6px;">${escapeHtml(sank.te)}</div>
             <div id="live-sankalpam-en" style="font-size:12px;color:var(--text-secondary);">${escapeHtml(sank.en)}</div>
@@ -1670,7 +1578,6 @@
           </div>
         </section>
 
-        <!-- Daily Brahma Muhurtham Alarm -->
         <section class="card">
           <div class="card-header">
             <h2 class="card-title">⏰ ${bi("నిత్య బ్రహ్మ ముహూర్త అలారం", "Brahma Muhurtham Alarm")}</h2>
@@ -1701,7 +1608,6 @@
       const isDone = state.progress.completedDays.includes(dayIdx);
 
       return `
-        <!-- Govinda & Godadevi Sanctum Banner -->
         <section class="card card-gold" style="padding:12px;">
           <div class="card-header">
             <h2 class="card-title">🌺 ${bi("తిరుప్పావై వ్రతం", "Tiruppavai Vratam")}</h2>
@@ -1715,7 +1621,6 @@
             <div style="font-size:11.5px;color:#FDE68A;">Sri Govinda & Goddess Godadevi (Andal) — Srivilliputhur</div>
           </div>
 
-          <!-- Horizontal Swipe Chip Strip for Thaniyan + 30 Pasurams -->
           <div class="chip-strip" style="margin-top:10px;">
             ${ALL_PASURAMS.map(item => `
               <button class="chip ${item.day === dayIdx ? "active" : ""}" onclick="stopSpeech();state.progress.selectedDay=${item.day};saveState();render();">
@@ -1725,7 +1630,6 @@
           </div>
         </section>
 
-        <!-- Talapatram Manuscript Card -->
         <section class="card">
           <div class="card-header">
             <h3 class="card-title">${bi(p.titleTe, p.titleEn)}</h3>
@@ -1751,7 +1655,6 @@
           </div>
         </section>
 
-        <!-- 30-Day Vratham Mandala Tracker -->
         <section class="card">
           <div class="card-header">
             <h3 class="card-title">🗓️ ${bi("30 రోజుల వ్రత మండలం", "30-Day Vratham Mandala")}</h3>
@@ -1852,7 +1755,7 @@
             <div class="kv-val" style="font-size:15px;color:var(--brand-primary);margin:4px 0;">${escapeHtml(panch.nakMeta.mantraTe)}</div>
             <div style="display:flex;justify-content:space-between;align-items:center;">
               <span class="kv-sub">${escapeHtml(panch.nakMeta.mantraEn)}</span>
-              <button class="btn btn-sm" onclick="toggleSpeech('nak-m', '${escapeHtml(panch.nakMeta.mantraTe)}', 'te-IN')">
+              <button class="btn btn-sm" onclick="toggleSpeech('nak-m', ALL_PASURAMS ? NAKSHATRAS[${panch.nakIdx}].mantraTe : '', 'te-IN')">
                 ${state.speakingId === "nak-m" ? "⏹️ Stop" : "🔊 Listen"}
               </button>
             </div>
@@ -1863,14 +1766,13 @@
             <div class="kv-val" style="font-size:15px;color:var(--brand-primary);margin:4px 0;">${escapeHtml(panch.tithiMeta.mantraTe)}</div>
             <div style="display:flex;justify-content:space-between;align-items:center;">
               <span class="kv-sub">${escapeHtml(panch.tithiMeta.mantraEn)}</span>
-              <button class="btn btn-sm" onclick="toggleSpeech('tithi-m', '${escapeHtml(panch.tithiMeta.mantraTe)}', 'te-IN')">
+              <button class="btn btn-sm" onclick="toggleSpeech('tithi-m', TITHIS[${panch.tithiNum % 15}].mantraTe, 'te-IN')">
                 ${state.speakingId === "tithi-m" ? "⏹️ Stop" : "🔊 Listen"}
               </button>
             </div>
           </div>
         </section>
 
-        <!-- Digital Japa Mala Counter -->
         <section class="card" style="text-align:center;">
           <div class="card-header">
             <h3 class="card-title">🪷 ${bi("డిజిటల్ జపమాల", "Digital Japa Mala")}</h3>
@@ -1902,6 +1804,7 @@
           state.mantra.streak += 1;
           state.mantra.lastCompletedDate = state.activeIsoDate;
         }
+        showToast(`Mala Complete (${state.mantra.target} beads)! Streak: ${state.mantra.streak}d`);
       }
       saveState();
       render();
@@ -1958,11 +1861,9 @@
       `;
     }
 
-    /* =========================================================================
-       9. MASTER RENDER & LIVE ALARM TICKER
-       ========================================================================= */
     function render() {
       try {
+        document.body.classList.remove("modal-open");
         document.documentElement.setAttribute("data-theme", state.prefs.theme);
         document.getElementById("theme-btn").textContent = state.prefs.theme === "dawn" ? "🌙" : "☀️";
         document.getElementById("lang-btn").textContent =
@@ -1982,23 +1883,22 @@
         }
 
         const panch = computePanchangam(state.activeIsoDate, state.location);
-        const main = document.getElementById("app-main");
-        if (!main) return;
+        const container = document.getElementById("view-container");
+        if (!container) return;
 
-        if (state.tab === "today") main.innerHTML = renderTodayView(panch, zonedNow);
-        else if (state.tab === "tiruppavai") main.innerHTML = renderTiruppavaiView(panch);
-        else if (state.tab === "puja") main.innerHTML = renderPujaView(panch);
-        else if (state.tab === "mantra") main.innerHTML = renderMantraView(panch);
-        else if (state.tab === "panchang") main.innerHTML = renderPanchangView(panch);
+        if (state.tab === "today") container.innerHTML = renderTodayView(panch, zonedNow);
+        else if (state.tab === "tiruppavai") container.innerHTML = renderTiruppavaiView(panch);
+        else if (state.tab === "puja") container.innerHTML = renderPujaView(panch);
+        else if (state.tab === "mantra") container.innerHTML = renderMantraView(panch);
+        else if (state.tab === "panchang") container.innerHTML = renderPanchangView(panch);
       } catch (err) {
-        const main = document.getElementById("app-main");
-        if (main) {
-          main.innerHTML = `<div class="card"><strong>Recovery Notice:</strong> ${escapeHtml(err.message)} <button class="btn btn-sm" onclick="localStorage.clear();location.reload();">Reset Storage</button></div>`;
+        const container = document.getElementById("view-container");
+        if (container) {
+          container.innerHTML = `<div class="card"><strong>Recovery Notice:</strong> ${escapeHtml(err.message)} <button class="btn btn-sm" onclick="localStorage.clear();location.reload();">Reset Storage</button></div>`;
         }
       }
     }
 
-    // 15-second live ticker for Brahma Muhurtham Alarm
     const tickerId = setInterval(() => {
       if (!state.alarm.enabled) return;
       const zonedNow = getZonedNowParts(state.location.tz);
@@ -2021,6 +1921,7 @@
       }
     });
 
+    window.addEventListener("DOMContentLoaded", render);
     window.addEventListener("beforeunload", () => {
       clearInterval(tickerId);
       stopSpeech();
@@ -2030,4 +1931,4 @@
     render();
   </script>
 </body>
-</html>
+</htm
